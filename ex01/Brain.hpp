@@ -21,6 +21,9 @@ class Brain
 
 		Brain& operator=(const Brain&);
 
+		std::string getIdea(int index) const;
+		void setIdea(int index, const std::string& idea);
+		
 };
 
 #endif

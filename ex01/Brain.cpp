@@ -6,7 +6,7 @@
 /*   By: mg <mg@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 12:58:20 by mg                #+#    #+#             */
-/*   Updated: 2025/11/17 09:46:41 by mg               ###   ########.fr       */
+/*   Updated: 2025/11/17 22:49:21 by mg               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,14 @@ Brain& Brain::operator=(const Brain& other)
 			ideas[i] = other.ideas[i];
 	}
 	return *this;
+}
+
+std::string Brain::getIdea(int index) const
+{
+	return ideas[index];
+}
+
+void Brain::setIdea(int index, const std::string& idea)
+{
+	ideas[index] = idea;
 }
