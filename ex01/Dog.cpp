@@ -6,7 +6,7 @@
 /*   By: mg <mg@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/14 16:24:57 by mg                #+#    #+#             */
-/*   Updated: 2025/11/17 10:09:19 by mg               ###   ########.fr       */
+/*   Updated: 2025/11/17 14:07:15 by mg               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,3 +51,5 @@ void Dog::makeSound() const
 {
 	std::cout << "🐶: Woaf Woaf" << std::endl;	
 }
+
+Brain* Dog::getBrain() const { return _brain; }

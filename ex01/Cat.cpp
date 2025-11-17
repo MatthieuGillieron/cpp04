@@ -6,7 +6,7 @@
 /*   By: mg <mg@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/14 16:52:30 by mg                #+#    #+#             */
-/*   Updated: 2025/11/17 12:37:29 by mg               ###   ########.fr       */
+/*   Updated: 2025/11/17 14:08:08 by mg               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,3 +57,4 @@ void Cat::makeSound() const
 	std::cout << "🐈: Miao Miao" << std::endl;
 }
 
+Brain* Cat::getBrain() const { return _brain; }

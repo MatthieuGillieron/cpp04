@@ -6,7 +6,7 @@
 /*   By: mg <mg@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 14:06:44 by mg                #+#    #+#             */
-/*   Updated: 2025/11/15 23:09:06 by mg               ###   ########.fr       */
+/*   Updated: 2025/11/17 14:09:44 by mg               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,39 @@
 #include "Cat.hpp"
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
+#include "Brain.hpp"
 #include <iostream>
 #include <string>
 
+
+
 int main()
 {
-const Animal* meta = new Animal();
-const Animal* dog = new Dog();
-const Animal* cat = new Cat();
+	std::cout << "\n=== BASIC TESTS ===\n" << std::endl;
 
-std::cout << dog->getType() << std::endl;
-std::cout << cat->getType() << std::endl;
+	const Animal* j = new Dog();
+	const Animal* i = new Cat();
 
-cat->makeSound();
-dog->makeSound();
-meta->makeSound();
+	delete j; 
+	delete i;
 
-const WrongAnimal* wMeta = new WrongAnimal();
-const WrongAnimal* wCat = new WrongCat();
+	std::cout << "\n=== ARRAY OF ANIMALS ===\n" << std::endl;
 
-std::cout << wCat->getType() << std::endl;
+	Animal* animals[10];
+	for (int i = 0; i < 10; i++)
+	{
+		if (i < 5)
+			animals[i] = new Dog();
+		else
+			animals[i] = new Cat();
+	}
 
-wCat->makeSound();
-wMeta->makeSound();
+	for (int i = 0; i < 10; i++)
+		delete animals[i];
 
-delete meta;
-delete dog;
-delete cat;
-delete wMeta;
-delete wCat;
+	
+		std::cout << "\n=== DEEP COPY TEST ===\n" << std::endl;
 
+
+	return 0;
 }
