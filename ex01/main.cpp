@@ -6,7 +6,7 @@
 /*   By: mg <mg@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 14:06:44 by mg                #+#    #+#             */
-/*   Updated: 2025/11/17 14:09:44 by mg               ###   ########.fr       */
+/*   Updated: 2025/11/18 14:16:28 by mg               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,33 +21,42 @@
 
 
 
+
 int main()
 {
-	std::cout << "\n=== BASIC TESTS ===\n" << std::endl;
+    std::cout << "\n=== Deep Copy Test ===\n" << std::endl;
 
-	const Animal* j = new Dog();
-	const Animal* i = new Cat();
+    Dog dog1;
+    dog1.getBrain()->setIdea(0, "Chase the cat");
+    dog1.getBrain()->setIdea(1, "Eat food");
 
-	delete j; 
-	delete i;
+    Dog dog2 = dog1;
 
-	std::cout << "\n=== ARRAY OF ANIMALS ===\n" << std::endl;
+    std::cout << "dog1 idea[0] = " << dog1.getBrain()->getIdea(0) << std::endl;
+    std::cout << "dog2 idea[0] = " << dog2.getBrain()->getIdea(0) << std::endl;
 
-	Animal* animals[10];
-	for (int i = 0; i < 10; i++)
-	{
-		if (i < 5)
-			animals[i] = new Dog();
-		else
-			animals[i] = new Cat();
-	}
+    dog2.getBrain()->setIdea(0, "Sleep all day");
 
-	for (int i = 0; i < 10; i++)
-		delete animals[i];
+    std::cout << "\nAfter modification:\n";
+	
+    std::cout << "dog1 idea[0] = " << dog1.getBrain()->getIdea(0) << std::endl;
+    std::cout << "dog2 idea[0] = " << dog2.getBrain()->getIdea(0) << std::endl;
 
 	
-		std::cout << "\n=== DEEP COPY TEST ===\n" << std::endl;
+    std::cout << "\n=== Array of Animals Test ===\n" << std::endl;
 
+    Animal* animals[4];
 
-	return 0;
+    for (int i = 0; i < 4; i++)
+    {
+        if (i % 2 == 0)
+            animals[i] = new Dog();
+        else
+            animals[i] = new Cat();
+    }
+
+    for (int i = 0; i < 4; i++)
+        delete animals[i];
+
+    return 0;
 }
